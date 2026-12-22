@@ -68,7 +68,8 @@ def get_maintainer_score():
     if first_response_issue.days <= ideal_first_response_issue.days:
         issue_score = 100
     else:
-       issue_score = (abs(first_response_issue.days - ideal_first_response_issue.days)/ideal_first_response_issue.days) * 100
+       issue_score = max(0, 100 - ((first_response_issue.days - ideal_first_response_issue.days)
+                                    / ideal_first_response_issue.days) * 100)
 
     result_pr = extract_pr_metrics.get_pr_metrics("codecentric/spring-boot-admin", "2025-01-01", "2025-12-31", token)
     ideal_merge_pr = timedelta(days=14)
@@ -78,7 +79,8 @@ def get_maintainer_score():
     if merge_pr.days <= ideal_merge_pr.days:
         pr_score = 100
     else:
-       pr_score = (abs(merge_pr.days - ideal_merge_pr.days)/ideal_merge_pr.days) * 100
+        pr_score = max(0, 100 - ((merge_pr.days - ideal_merge_pr.days)
+                                / ideal_merge_pr.days) * 100)
 
     return (issue_score + pr_score)/2
 
